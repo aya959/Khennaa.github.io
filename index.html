@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réserver un tatouage éphémère au jagua</title>
+<meta name="claude:search" content="Page de réservation en ligne pour des tatouages éphémères au jagua. Les clientes touchent les zones du corps sur une silhouette, voient le prix de chaque zone, puis choisissent un jour et une heure. Style doux et naturel, tons bleu nuit et crème.">
+<style>
+:root{--bg:#faf6ef;--card:#fff;--text:#1d2433;--muted:#667085;--accent:#2b3a67;--accent-t:#fff;--line:#e3dccd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151f;--card:#1b2030;--text:#eef0f6;--muted:#9aa3b8;--accent:#a9b8f0;--accent-t:#12151f;--line:#2c3350;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151f;--card:#1b2030;--text:#eef0f6;--muted:#9aa3b8;--accent:#a9b8f0;--accent-t:#12151f;--line:#2c3350;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px;font-family:system-ui,sans-serif;font-size:.95rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;font-family:system-ui,sans-serif}
+h2{font-family:Georgia,serif;font-size:1.05rem;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}
+.opt small{display:block;color:var(--muted)}
+.opt[aria-pressed="true"]{border-color:var(--accent);outline:2px solid var(--accent)}
+.opt.wide{grid-column:1/-1}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots .opt{text-align:center}
+svg{width:100%;height:auto;display:block}
+.body{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hs{cursor:pointer;outline:none}
+.hs circle{fill:var(--card);stroke:var(--accent);stroke-width:2.2}
+.hs.on circle{fill:var(--accent)}
+.hs:focus-visible circle{stroke-width:4}
+.hs text{fill:var(--text);font:11px system-ui,sans-serif;letter-spacing:.04em;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.pn h3{font-size:.95rem;margin:12px 0 0;font-family:system-ui,sans-serif}
+#tot{font-weight:600;margin:12px 0 0}
+input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;margin-bottom:8px}
+button.main{width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-t);font:600 1rem system-ui,sans-serif;cursor:pointer}
+button.main:disabled{opacity:.5;cursor:not-allowed}
+#out{display:none;white-space:pre-wrap;margin-top:12px;border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:.92rem}
+.note{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Tatouages éphémères au jagua</h1>
+<p class="sub">Touchez les zones qui vous plaisent, proposez le jour et l’heure qui vous arrangent, je reviens vers vous pour confirmer.</p>
+
+<section><h2>1. Zone(s) à tatouer</h2>
+<svg viewBox="0 0 400 500" role="group" aria-label="Silhouette : face et dos">
+<defs><g id="fig">
+<ellipse class="body" cx="0" cy="28" rx="17" ry="22"/>
+<path class="body" d="M7 48 L7 60 C40 64 54 72 56 98 L64 188 L54 190 L46 130 L42 104 L38 176 C38 196 44 210 44 226 L38 350 L42 462 L54 486 L26 486 L24 462 L12 350 L4 230"/>
+<path class="body" transform="scale(-1,1)" d="M7 48 L7 60 C40 64 54 72 56 98 L64 188 L54 190 L46 130 L42 104 L38 176 C38 196 44 210 44 226 L38 350 L42 462 L54 486 L26 486 L24 462 L12 350 L4 230"/>
+</g></defs>
+<use href="#fig" transform="translate(100,6)"/>
+<use href="#fig" transform="translate(300,6)"/>
+<path class="body" d="M300 66 L300 236" stroke-dasharray="3 5"/>
+<g id="hsg"></g>
+</svg>
+<div class="pn" id="pn"></div>
+<div class="opts" id="zones"></div>
+<p id="tot"></p>
+<p class="note">Touchez une zone, puis choisissez la taille du motif. Plusieurs zones possibles. Le prix est confirmé à ma réponse.</p></section>
+
+<section><h2>2. Jour</h2>
+<input type="date" id="date" aria-label="Jour souhaité"><p class="note" id="dnote" hidden></p></section>
+
+<section><h2>3. Heure souhaitée</h2>
+<input type="time" id="heure" aria-label="Heure souhaitée"></section>
+
+<section><h2>4. Vos coordonnées</h2>
+<input id="nom" placeholder="Prénom et nom" autocomplete="name">
+<input id="tel" placeholder="Téléphone" type="tel" autocomplete="tel">
+<textarea id="msg" rows="2" placeholder="Un message ? (motif souhaité, taille…)"></textarea>
+<button class="main" id="go" disabled>Préparer ma demande</button>
+<div id="out" aria-live="polite"></div>
+<a id="ig" href="https://ig.me/m/k.hennaa95" target="_blank" rel="noopener" style="display:none;margin-top:10px;text-align:center;text-decoration:none;padding:12px;border-radius:10px;background:var(--accent);color:var(--accent-t);font:600 1rem system-ui,sans-serif">Ouvrir Instagram et envoyer</a>
+<p class="note">Envoyez-moi la demande en message privé sur <a href="https://www.instagram.com/k.hennaa95" target="_blank" rel="noopener">@k.hennaa95</a>. Le rendez-vous est confirmé uniquement après ma réponse.</p></section>
+</main>
+<script>
+var Z=[["cou","Cou",[["Motif",8]],100,62,0],
+["torse","Torse",[["Simple",5],["Moyen",10],["Chargé",20]],100,100,0],
+["ventre","Ventre",[["Simple",5],["Moyen",10],["Chargé",20]],100,150,0],
+["bras","Bras",[["Demi-bras",15],["Bras entier",25]],155,135,0],
+["jambe","Jambe",[["Moyen",15],["Chargé",20]],118,330,0],
+["epaule","Épaule",[["Moyen",10],["Chargé",15]],342,90,1],
+["dos","Dos",[["Simple",15],["Moyen",20],["Chargé",30]],300,140,1],
+["petit","Petit motif (poignet, cheville, doigts)",[["Petit motif",5]],0,0,2]];
+var SW=["18h30","20h00"],SE=["12h00","13h30","15h00","16h30","18h00"];
+var NS="http://www.w3.org/2000/svg",st={s:null},sel={},cur=null;
+function zf(id){return Z.filter(function(v){return v[0]==id})[0]}
+function eur(p){return p+" €"}
+var zb=document.getElementById("zones"),hg=document.getElementById("hsg"),pn=document.getElementById("pn");
+Z.forEach(function(v){
+  var mn=Math.min.apply(null,v[2].map(function(o){return o[1]}));
+  var b=document.createElement("button");b.type="button";b.className="opt"+(v[5]==2?" wide":"");b.setAttribute("aria-pressed","false");b.dataset.z=v[0];
+  b.innerHTML=v[1]+"<small>"+(v[2].length>1?"dès ":"")+eur(mn)+"</small>";b.onclick=function(){op(v[0])};zb.appendChild(b);
+  if(v[5]<2){
+    var g=document.createElementNS(NS,"g");g.setAttribute("class","hs");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",v[1]);g.dataset.z=v[0];
+    g.innerHTML='<circle cx="'+v[3]+'" cy="'+v[4]+'" r="8"/><text x="'+(v[3]+13)+'" y="'+(v[4]+4)+'">'+v[1].toUpperCase()+'</text>';
+    g.onclick=function(){op(v[0])};
+    g.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();op(v[0])}};
+    hg.appendChild(g);
+  }
+});
+function lines(){return Object.keys(sel).map(function(k){var z=zf(k),o=z[2][sel[k]];return z[1]+(z[2].length>1?" ("+o[0].toLowerCase()+")":"")+" "+o[1]+" €"})}
+function tsum(){var s=0;Object.keys(sel).forEach(function(k){s+=zf(k)[2][sel[k]][1]});return s}
+function pick(id,i){cur=id;if(sel[id]===i)delete sel[id];else sel[id]=i;render()}
+function op(id){cur=id;if(zf(id)[2].length==1)pick(id,0);else render()}
+function render(){
+  document.querySelectorAll("[data-z]").forEach(function(e){var on=sel[e.dataset.z]!==undefined;if(e.tagName=="BUTTON")e.setAttribute("aria-pressed",on);else e.classList.toggle("on",on)});
+  pn.innerHTML="";
+  if(cur){
+    var z=zf(cur),h=document.createElement("h3");h.textContent=z[1]+" : choisissez le motif";pn.appendChild(h);
+    var bx=document.createElement("div");bx.className="opts";
+    z[2].forEach(function(o,i){var b=document.createElement("button");b.type="button";b.className="opt";b.setAttribute("aria-pressed",sel[cur]===i);b.innerHTML=o[0]+"<small>"+eur(o[1])+"</small>";b.onclick=function(){pick(cur,i)};bx.appendChild(b)});
+    pn.appendChild(bx);
+  }
+  var L=lines();
+  document.getElementById("tot").textContent=L.length?L.join(", ")+" · Total : "+tsum()+" €":"";
+  chk();
+}
+var sb=document.getElementById("slots");
+function mkSlots(L){sb.innerHTML="";if(st.s&&L.indexOf(st.s)<0)st.s=null;if(!L.length){sb.textContent="Choisissez d’abord un jour.";return}L.forEach(function(v){
+  var b=document.createElement("button");b.type="button";b.className="opt";b.setAttribute("aria-pressed","false");b.textContent=v;
+  b.onclick=function(){sb.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");st.s=v;chk()};
+  if(st.s===v)b.setAttribute("aria-pressed","true");sb.appendChild(b);
+});
+}
+var d=document.getElementById("date");
+d.min=new Date().toISOString().slice(0,10);
+var BASE=document.getElementById("dnote").textContent;
+function okd(s){return !!s}
+function lst(s){var x=new Date(s+"T12:00:00"),g=x.getDay();return (g==0||g==6||(s>="2026-12-19"&&s<="2027-01-03"))?SE:SW}
+["date","heure","nom","tel"].forEach(function(i){document.getElementById(i).addEventListener("input",chk)});
+d.addEventListener("input",chk);
+function chk(){
+  var n=document.getElementById("dnote");
+  n.textContent=BASE;
+  document.getElementById("go").disabled=!(Object.keys(sel).length&&document.getElementById("heure").value&&d.value&&okd(d.value)&&document.getElementById("nom").value.trim()&&document.getElementById("tel").value.trim());
+}
+document.getElementById("go").onclick=function(){
+  var dt=new Date(d.value+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  var t="Bonjour, je souhaite réserver : "+lines().join(", ")+", le "+dt+" à "+document.getElementById("heure").value.replace(":","h")+".\nTotal : "+tsum()+" €\nNom : "+document.getElementById("nom").value.trim()+"\nTéléphone : "+document.getElementById("tel").value.trim();
+  var m=document.getElementById("msg").value.trim();if(m)t+="\nMessage : "+m;
+  var o=document.getElementById("out");o.style.display="block";o.textContent=t;document.getElementById("ig").style.display="block";
+  try{navigator.clipboard.writeText(t).then(function(){o.textContent=t+"\n\n✓ Demande copiée : touchez le bouton ci-dessous et collez-la dans la conversation."})}catch(e){}
+};
+</script>
+</body>
+</html>
